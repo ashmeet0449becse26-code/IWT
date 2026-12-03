@@ -1,0 +1,7 @@
+ article {
+  margin-top: 1rem;
+  max-width: 32rem;
+}
+article:target {
+  border-color: teal;
+}

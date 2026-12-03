@@ -1,0 +1,133 @@
+
+/* Basic Reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+@media (min-width: 576px) {
+    .container { max-width: 540px; }
+}
+
+@media (min-width: 768px) {
+    .container { max-width: 720px; }
+}
+
+@media (min-width: 992px) {
+    .container { max-width: 960px; }
+}
+
+@media (min-width: 1200px) {
+    .container { max-width: 1140px; }
+}
+
+/* Grid System */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -12px;
+    margin-left: -12px;
+}
+
+.row > * {
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+.col-12 {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .col-md-8 {
+        width: 66.666667%;
+    }
+
+    .col-md-4 {
+        width: 33.333333%;
+    }
+}
+
+/* Gap */
+.g-3 {
+    row-gap: 16px;
+}
+
+/* Background Colors */
+.bg-dark {
+    background-color: #212529;
+}
+
+.bg-light {
+    background-color: #f8f9fa;
+}
+
+/* Text Colors */
+.text-white {
+    color: white;
+}
+
+/* Padding */
+.py-3 {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.py-4 {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.p-3 {
+    padding: 16px;
+}
+
+/* Headings */
+h1, h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.h3 {
+    font-size: 28px;
+}
+
+.h4 {
+    font-size: 24px;
+}
+
+/* Paragraph */
+p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Border */
+.border {
+    border: 1px solid #dee2e6;
+}
+
+.rounded {
+    border-radius: 6px;
+}
+
+/* Height */
+.h-100 {
+    height: 100%;
+}

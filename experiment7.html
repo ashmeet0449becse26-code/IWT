@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h1>Student Registration Form</h1>
+    <p>Fields marked * are required.</p>
+
+    <form action="/register" method="post">
+
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <!-- Required text with minimum and maximum length -->
+            <label for="name">Full Name: *</label><br>
+            <input type="text" id="name" name="full_name"
+                   minlength="3" maxlength="60"
+                   autocomplete="name" required>
+            <br><br>
+
+            <!-- Email format validation -->
+            <label for="email">Email: *</label><br>
+            <input type="email" id="email" name="email"
+                   maxlength="100"
+                   autocomplete="email" required>
+            <br><br>
+
+            <!-- Exactly 10 digits -->
+            <label for="phone">Phone Number (10 digits): *</label><br>
+            <input type="tel" id="phone" name="phone"
+                   pattern="[0-9]{10}"
+                   minlength="10" maxlength="10"
+                   inputmode="numeric"
+                   title="Enter exactly 10 digits without spaces."
+                   autocomplete="tel" required>
+            <br><br>
+
+            <!-- Numeric range validation -->
+            <label for="age">Age (16–60): *</label><br>
+            <input type="number" id="age" name="age"
+                   min="16" max="60" step="1" required>
+            <br><br>
+
+            <!-- Required radio group -->
+            <fieldset>
+                <legend>Gender: *</legend>
+
+                <input type="radio" id="male" name="gender"
+                       value="male" required>
+                <label for="male">Male</label>
+
+                <input type="radio" id="female" name="gender"
+                       value="female" required>
+                <label for="female">Female</label>
+
+                <input type="radio" id="other" name="gender"
+                       value="other" required>
+                <label for="other">Other</label>
+
+                <input type="radio" id="undisclosed" name="gender"
+                       value="prefer_not_to_say" required>
+                <label for="undisclosed">Prefer not to say</label>
+            </fieldset>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Account Details</legend>
+
+            <!-- Only letters, digits, and underscores -->
+            <label for="username">Username: *</label><br>
+            <input type="text" id="username" name="username"
+                   minlength="5" maxlength="20"
+                   pattern="[A-Za-z0-9_]{5,20}"
+                   title="Use 5–20 letters, digits, or underscores."
+autocomplete="username" required>
+            <br>
+            <small>Use 5–20 letters, digits, or underscores.</small>
+            <br><br>
+
+            <!-- At least one uppercase, lowercase, and digit -->
+            <label for="password">Password: *</label><br>
+            <input type="password" id="password" name="password"
+                   minlength="8" maxlength="64"
+                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,64}"
+                   title="Use 8–64 characters, including an uppercase letter,
+                          a lowercase letter, and a digit."
+                   autocomplete="new-password" required>
+            <br>
+            <small>
+                Use 8–64 characters with an uppercase letter,
+                a lowercase letter, and a digit.
+            </small>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Course and Additional Details</legend>
+
+            <!-- Empty option fails required validation -->
+            <label for="course">Select Course: *</label><br>
+            <select id="course" name="course" required>
+                <option value="">-- Select a Course --</option>
+                <option value="bca">BCA</option>
+                <option value="btech">B.Tech</option>
+                <option value="bba">BBA</option>
+                <option value="bcom">B.Com</option>
+            </select>
+            <br><br>
+
+            <fieldset>
+                <legend>Interests (optional)</legend>
+
+                <input type="checkbox" id="coding"
+                       name="interests" value="coding">
+                <label for="coding">Coding</label>
+
+                <input type="checkbox" id="sports"
+                       name="interests" value="sports">
+                <label for="sports">Sports</label>
+
+                <input type="checkbox" id="music"
+                       name="interests" value="music">
+                <label for="music">Music</label>
+            </fieldset>
+            <br>
+
+            <!-- Multiline text with length limits -->
+            <label for="address">Address: *</label><br>
+            <textarea id="address" name="address"
+                      rows="4" cols="35"
+                      minlength="10" maxlength="200"
+                      autocomplete="street-address"
+                      required></textarea>
+            <br>
+            <small>Enter 10–200 characters.</small>
+            <br><br>
+
+            <!-- Optional URL; validated when filled -->
+            <label for="website">Portfolio Website (optional):</label><br>
+            <input type="url" id="website" name="website"
+                   placeholder="https://example.com"
+                   maxlength="200">
+        </fieldset>
+
+        <br>
+
+        <!-- Checkbox must be checked -->
+        <input type="checkbox" id="confirm" name="confirm"
+               value="yes" required>
+        <label for="confirm">
+            I confirm that the information provided is correct. *
+        </label>
+        <br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Clear Form</button>
+
+    </form>
+
+</body>
+</html>

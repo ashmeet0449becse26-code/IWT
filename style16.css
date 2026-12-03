@@ -1,0 +1,19 @@
+article h2::before {
+  content: "★ ";
+  color: #976000;
+}
+.details::after {
+  content: " ↓";
+}
+.details:hover,
+.details:focus-visible {
+  background: #d3f3eb;
+}
+#schedule {
+  margin-top: 1rem;
+  padding: 0.7rem;
+}
+#schedule:target {
+  background: #fff1c2;
+}
+

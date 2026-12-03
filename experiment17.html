@@ -1,0 +1,26 @@
+<! doctype html >
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animation studio</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style17.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Animation studio</h1>
+      <article class="demo">
+        <img src="tiles.png" width="80" height="80" alt="Four coloured tiles" />
+        <h2>Motion study</h2>
+        <p>Hover over the card, or focus the button.</p>
+        <button
+          type="button"
+          onclick="this.closest('article').classList.toggle('play')"
+        >
+          Toggle animation
+        </button>
+      </article>
+    </main>
+  </body>
+</html>

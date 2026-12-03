@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #243247;
+    background-color: #f1f5f9;
+}
+
+header, footer {
+    padding: 1rem;
+    background-color: #183153;
+    color: white;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+main {
+    width: 90%;
+    max-width: 48rem;
+    margin: 2rem auto;
+}
+
+/* Class selector: both course sections use this card style */
+.card {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #164e83;
+    font-size: 1.5rem;
+}
+
+/* ID selector: highlight only the course topics section */
+#topics {
+    border-left: 4px solid #26705c;
+}
+
+a {
+    color: #174f90;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Pseudo-class selectors: give mouse and keyboard users feedback */
+a:hover, a:focus-visible {
+    color: #713d00;
+    background-color: #fff4cc;
+}
+
+
+
+
+

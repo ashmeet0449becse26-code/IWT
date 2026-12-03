@@ -1,0 +1,9 @@
+.product {
+  box-sizing: border-box;
+  width: min(100%, 22rem);
+  height: 12rem;
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border: 3px solid #137070;
+  background: #e4f4f0;
+}

@@ -1,0 +1,36 @@
+main {
+  color: #243e50;
+} /* Text color inheritance */
+article {
+  border-left: 6px solid #808080;
+}
+.card {
+  border-left-color: #ff7f50;
+}
+#profile {
+  border-left-color: #008080;
+} /* Specificity rule: ID selector overrides class */
+.card .skill {
+  font-weight: 600;
+}
+a[href^="#"] {
+  text-decoration: underline dotted;
+}
+article {
+  border-left: 6px solid gray;
+}
+.card {
+  border-left-color: coral;
+}
+#profile {
+  border-left-color: teal;
+} /* ID wins over class. */
+.card .skill {
+  font-weight: bold;
+}
+a[href^="#"] {
+  text-decoration-style: dotted;
+}
+#goal {
+  margin-top: 1rem;
+}
