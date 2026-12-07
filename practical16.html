@@ -1,0 +1,73 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Workshop notice</title>
+
+<style>
+
+  * { box-sizing: border-box; }
+
+  body { margin: 0; color: #183146; background: #f0f4f6;
+
+    font: 1rem/1.55 Arial, sans-serif; }
+
+  main { max-width: 62rem; margin: auto; padding: 2rem 5%; }
+
+  h1, h2, p { margin: 0 0 .7rem; }
+
+  h1 { line-height: 1.15; }
+
+  article, aside, .panel { background: white; padding: 1rem;
+
+    border: 1px solid #bdcdd3; border-radius: .5rem; }
+
+  a { color: #075e63; }
+
+  button { font: inherit; cursor: pointer; }
+
+  :focus-visible { outline: 3px solid #c75013; outline-offset: 2px; }
+
+  article h2::before { content: "★ "; color: #976000; }
+
+  .details::after { content: " ↓"; }
+
+  .details:hover, .details:focus-visible { background: #d3f3eb; }
+
+  #schedule { margin-top: 1rem; padding: .7rem; }
+
+  #schedule:target { background: #fff1c2; }
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <h1>Workshop notice</h1>
+
+  <article>
+
+    <h2>Introduction to web design</h2>
+
+    <p>Bring your laptop to the introductory lab.</p>
+
+    <a class="details" href="#schedule">View schedule</a>
+
+  </article>
+
+  <section id="schedule"><h2>Schedule</h2><p>Friday · 2 pm · Web lab</p></section>
+
+</main>
+
+</body>
+
+</html>

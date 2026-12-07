@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+
+          content="City College student portal for browsing courses and managing course registrations.">
+
+    <title>Student Portal | City College</title>
+
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            line-height: 1.6;
+
+            color: #203047;
+
+            background: #f3f6fa;
+
+        }
+
+
+        header, footer {
+
+            background: #183153;
+
+            color: white;
+
+            padding: 1rem;
+
+        }
+
+
+        .container {
+
+            width: min(100%, 760px);
+
+            margin: 0 auto;
+
+        }
+
+
+        h1, h2, header p {
+
+            margin: 0;
+
+        }
+
+
+        nav, .actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 0.75rem;
+
+            margin-top: 1rem;
+
+        }
+
+
+        nav a {
+
+            color: white;
+
+            padding: 0.3rem 0.5rem;
+
+            text-underline-offset: 4px;
+
+        }
+
+
+        main {
+
+            padding: 1.25rem 1rem;
+
+        }
+
+
+        section {
+
+            background: white;
+
+            margin-bottom: 1rem;
+
+            padding: 1.25rem;
+
+            border: 1px solid #d5deea;
+
+            border-radius: 8px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin: 0.75rem 0 0.25rem;
+
+            font-weight: bold;
+
+        }
+
+
+        input, select, button {
+
+            font: inherit;
+
+            padding: 0.65rem;
+
+            border-radius: 5px;
+
+        }
+
+
+        input, select {
+
+            width: 100%;
+
+            border: 1px solid #68778a;
+
+            background: white;
+
+        }
+
+
+        button {
+
+            border: 1px solid #194f94;
+
+            background: #194f94;
+
+            color: white;
+
+            cursor: pointer;
+
+        }
+
+
+        button:hover {
+
+            background: #10396e;
+
+        }
+
+
+        .secondary {
+
+            color: #194f94;
+
+            background: white;
+
+        }
+
+
+        .secondary:hover {
+
+            background: #eaf1fa;
+
+        }
+
+
+        :focus-visible {
+
+            outline: 3px solid #bf6500;
+
+            outline-offset: 3px;
+
+        }
+
+
+        #feedback:empty {
+
+            margin: 0;
+
+        }
+
+
+        #feedback:not(:empty) {
+
+            padding: 0.75rem;
+
+            border-left: 4px solid;
+
+        }
+
+
+        .success {
+
+            color: #175b38;
+
+            background: #e8f6ed;
+
+        }
+
+
+        .error {
+
+            color: #872929;
+
+            background: #fff0f0;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <header>
+
+        <div class="container">
+
+            <p>City College</p>
+
+            <h1>Student Portal</h1>
+
+            <nav aria-label="Main navigation">
+
+                <a href="#dashboard">Dashboard</a>
+
+                <a href="#courses">Available courses</a>
+
+                <a href="#registration">Course registration</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <section id="dashboard">
+
+            <h2>Dashboard</h2>
+
+            <p><strong>Registered courses:</strong> <span id="count">0</span></p>
+
+            <p id="empty-state">
+
+                Your course list is empty. <a href="#registration">Register for a course</a>
+
+                to add it here.
+
+            </p>
+
+            <ul id="my-courses"></ul>
+
+        </section>
+
+
+        <section id="courses">
+
+            <h2>Available Courses</h2>
+
+            <ul>
+
+                <li><strong>Web Development</strong> — Build webpages with HTML and CSS.</li>
+
+                <li><strong>Database Fundamentals</strong> — Write SQL queries and design tables.</li>
+
+                <li><strong>Programming in C</strong> — Work with loops, arrays, and functions.</li>
+
+            </ul>
+
+        </section>
+
+
+        <section id="registration">
+
+            <h2>Course Registration</h2>
+
+            <p>Enter your student ID and choose one course. Both fields are required.</p>
+
+
+            <form id="registration-form">
+
+                <label for="student-id">Student ID</label>
+
+                <input type="text" id="student-id" name="studentId"
+
+                       placeholder="Example: ST1024" required>
+
+
+                <label for="course">Course</label>
+
+                <select id="course" name="course" required>
+
+                    <option value="">Choose a course</option>
+
+                    <option value="Web Development">Web Development</option>
+
+                    <option value="Database Fundamentals">Database Fundamentals</option>
+
+                    <option value="Programming in C">Programming in C</option>
+
+                </select>
+
+
+                <div class="actions">
+
+                    <button type="submit">Register for course</button>
+
+                    <button type="reset" class="secondary">Clear form</button>
+
+                </div>
+
+            </form>
+
+
+            <p id="feedback" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <div class="container">City College Student Services</div>
+
+    </footer>
+
+
+    <script>
+
+        const form = document.getElementById("registration-form");
+
+        const studentId = document.getElementById("student-id");
+
+        const course = document.getElementById("course");
+
+        const feedback = document.getElementById("feedback");
+
+        const courseList = document.getElementById("my-courses");
+
+        const registrations = new Set();
+
+
+        function showFeedback(message, type) {
+
+            feedback.textContent = message;
+
+            feedback.className = type;
+
+        }
+
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            const id = studentId.value.trim().toUpperCase();
+
+            const courseName = course.value;
+
+
+            if (id === "") {
+
+                showFeedback("Please enter your student ID.", "error");
+
+                studentId.focus();
+
+                return;
+
+            }
+
+
+            const registrationKey = JSON.stringify([id, courseName]);
+
+
+            if (registrations.has(registrationKey)) {
+
+                showFeedback(`${id} is already registered for ${courseName}.`, "error");
+
+                course.focus();
+
+                return;
+
+            }
+
+
+            registrations.add(registrationKey);
+
+
+            const item = document.createElement("li");
+
+            item.textContent = `{id})`;
+
+            courseList.appendChild(item);
+
+
+            document.getElementById("count").textContent = registrations.size;
+
+            document.getElementById("empty-state").hidden = true;
+
+
+            showFeedback(`Registration successful! ${id} is enrolled in ${courseName}.`, "success");
+
+
+            // Keep the student ID so the student can register for another course.
+
+            studentId.value = id;
+
+            course.value = "";
+
+        });
+
+
+        form.addEventListener("reset", function () {
+
+            showFeedback("", "");
+
+        });
+
+    </script>
+
+</body>
+
+</html>

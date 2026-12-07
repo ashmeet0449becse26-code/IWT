@@ -1,0 +1,85 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Campus media day</title>
+
+<style>
+
+  * { box-sizing: border-box; }
+
+  body { margin: 0; color: #183146; background: #f0f4f6;
+
+    font: 1rem/1.55 Arial, sans-serif; }
+
+  main { max-width: 62rem; margin: auto; padding: 2rem 5%; }
+
+  h1, h2, p { margin: 0 0 .7rem; }
+
+  h1 { line-height: 1.15; }
+
+  article, aside, .panel { background: white; padding: 1rem;
+
+    border: 1px solid #bdcdd3; border-radius: .5rem; }
+
+  a { color: #075e63; }
+
+  button { font: inherit; cursor: pointer; }
+
+  :focus-visible { outline: 3px solid #c75013; outline-offset: 2px; }
+
+  .media { display: grid; grid-template-columns:
+
+    repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+
+  figure { margin: 0; }
+
+  img, video { display: block; width: 100%; height: auto; }
+
+  figcaption { padding: .3rem 0; }
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <h1>Campus media day</h1>
+
+  <p>Explore the exhibition and watch the short, silent title clip.</p>
+
+  <div class="media">
+
+    <figure><picture>
+
+      <source srcset="exhibit.webp" type="image/webp">
+
+      <img src="exhibit.jpg" width="640" height="240" alt="Exhibition, Hall A">
+
+    </picture><figcaption>Exhibition · Hall A</figcaption></figure>
+
+    <figure><video controls preload="none" poster="screen.jpg"
+
+      width="640" height="240" aria-label="Silent screening title clip">
+
+      <source src="screen.mp4" type="video/mp4">
+
+      <a href="screen.mp4">Download clip</a>
+
+    </video><figcaption>Screening · Hall B</figcaption></figure>
+
+  </div>
+
+</main>
+
+</body>
+
+</html>

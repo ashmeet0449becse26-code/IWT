@@ -1,0 +1,81 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Student profile</title>
+
+<style>
+
+  * { box-sizing: border-box; }
+
+  body { margin: 0; color: #183146; background: #f0f4f6;
+
+    font: 1rem/1.55 Arial, sans-serif; }
+
+  main { max-width: 62rem; margin: auto; padding: 2rem 5%; }
+
+  h1, h2, p { margin: 0 0 .7rem; }
+
+  h1 { line-height: 1.15; }
+
+  article, aside, .panel { background: white; padding: 1rem;
+
+    border: 1px solid #bdcdd3; border-radius: .5rem; }
+
+  a { color: #075e63; }
+
+  button { font: inherit; cursor: pointer; }
+
+  :focus-visible { outline: 3px solid #c75013; outline-offset: 2px; }
+
+  main { color: #243e50; } /* Children inherit this text colour. */
+
+  article { border-left: 6px solid gray; }
+
+  .card { border-left-color: coral; }
+
+  #profile { border-left-color: teal; } /* ID wins over class. */
+
+  .card .skill { font-weight: bold; }
+
+  a[href^="#"] { text-decoration-style: dotted; }
+
+  #goal { margin-top: 1rem; }
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <h1>Student profile</h1>
+
+  <article id="profile" class="card">
+
+    <h2>Ashmeet Kaur</h2>
+
+    <p>Computer Science and Engineering · Semester 1</p>
+
+    <p class="skill">Current skill: writing semantic HTML</p>
+
+    <a href="#goal">View learning goal</a>
+
+  </article>
+
+  <h2 id="goal">Learning goal</h2>
+
+  <p>Build a responsive student portal using HTML and CSS.</p>
+
+</main>
+
+</body>
+
+</html>

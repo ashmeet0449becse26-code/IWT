@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Development Course | City College</title>
+
+
+
+    <!-- Internal CSS: style this page's course notice -->
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            font-size: 1rem;
+
+            line-height: 1.6;
+
+            color: #243247;
+
+            background-color: #f1f5f9;
+
+        }
+
+
+        header, footer {
+
+            padding: 1rem;
+
+            background-color: #183153;
+
+            color: white;
+
+            text-align: center;
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+            font-size: 2rem;
+
+        }
+
+
+        main {
+
+            width: 90%;
+
+            max-width: 48rem;
+
+            margin: 2rem auto;
+
+        }
+
+
+        /* Class selector: both course sections use this card style */
+
+        .card {
+
+            margin-bottom: 1rem;
+
+            padding: 1.25rem;
+
+            background-color: white;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+        }
+
+
+        .card h2 {
+
+            margin-top: 0;
+
+            color: #164e83;
+
+            font-size: 1.5rem;
+
+        }
+
+
+        /* ID selector: highlight only the course topics section */
+
+        #topics {
+
+            border-left: 4px solid #26705c;
+
+        }
+
+
+        a {
+
+            color: #174f90;
+
+            text-decoration: underline;
+
+            text-underline-offset: 0.2em;
+
+        }
+
+
+        /* Pseudo-class selectors: give mouse and keyboard users feedback */
+
+        a:hover, a:focus-visible {
+
+            color: #713d00;
+
+            background-color: #fff4cc;
+
+        .level { color: #17633a; font-weight: bold; }
+
+        .notice {
+
+            background-color: #fff4cc;
+
+            color: #533d00;
+
+            border-left: 4px solid #946200;
+
+            padding: 1rem;
+
+        }
+
+
+        .notice strong {
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.05em;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <p>City College</p>
+
+        <h1>Web Development Course</h1>
+
+    </header>
+
+
+    <main>
+
+        <section class="card">
+
+            <h2>Course Overview</h2>
+
+            <p>Learn to build and style your first webpage using HTML and CSS.</p>
+
+            <p>Level: <span class="level">Beginner friendly</span></p>
+
+
+            <a href="#topics">View course topics</a>
+
+        </section>
+
+
+        <section class="card" id="topics">
+
+            <h2>Course Topics</h2>
+
+            <ul>
+
+                <li>Structure a page with HTML headings and paragraphs.</li>
+
+                <li>Use CSS selectors to choose which elements to style.</li>
+
+                <li>Adjust colors, fonts, spacing, and text alignment.</li>
+
+            </ul>
+
+        </section>
+
+
+        <p class="notice"><strong>Class reminder:</strong> Bring your laptop to the first session.</p>
+
+    </main>
+
+
+    <footer>
+
+        <p>City College | Department of Computer Science</p>
+
+    </footer>
+
+</body>
+
+</html> 
